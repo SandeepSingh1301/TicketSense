@@ -9,10 +9,13 @@ TicketSense is a capstone customer-support ticket classifier for Kartly. The pro
 
 ## Project highlights
 
-- Classifies support tickets into order and refund intents with a Groq-compatible API.
-- Validates requests with Pydantic and fails safely to `OTHER` when classification is unavailable.
-- Returns a request ID and escalates every ticket to human review in the current API.
-- Includes a graded Jupyter notebook, FastAPI service, Docker runtime, structured logs, and an operating procedure.
+- **Intent classification:** Classifies customer-support tickets into order, refund, tracking, and `OTHER` intents.
+- **Safe human escalation:** Falls back to `OTHER` when classification is unavailable and routes every API response to human review.
+- **FastAPI endpoints:** Provides `GET /`, `GET /healthz`, `POST /tickets`, and a rendered notebook endpoint.
+- **Docker support:** Runs the API with `Dockerfile` and `docker-compose.yml` on port `8000`.
+- **Notebook evaluation workflow:** Includes baseline scoring, prompt selection, tool use, agent evaluation, model comparison, and API tests.
+- **Structured JSON logging:** Emits `ticket_done` and `ticket_rejected` events with request IDs and timing data.
+- **Input validation:** Enforces required fields, rejects unknown fields, and limits ticket text to 1–2000 characters with HTTP `422` responses.
 
 ## Architecture
 
