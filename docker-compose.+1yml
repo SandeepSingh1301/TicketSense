@@ -1,0 +1,18 @@
+services:
+  ticketsense-notebook:
+    build:
+      context: .
+    container_name: ticketsense-notebook
+    env_file:
+      - .env
+    environment:
+      TS_CACHE_DIR: /cache
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - .:/workspace
+      - ticketsense-cache:/cache
+    restart: unless-stopped
+
+volumes:
+  ticketsense-cache:
