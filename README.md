@@ -7,6 +7,50 @@ TicketSense is a capstone customer-support ticket classifier for Kartly. The pro
 - `Dockerfile` and `docker-compose.yml`: the containerized API runtime.
 - `docs/PROJECT_GUIDE.md`: a detailed mapping of notebook cells to the capstone tasks.
 
+## Project highlights
+
+- Classifies support tickets into order and refund intents with a Groq-compatible API.
+- Validates requests with Pydantic and fails safely to `OTHER` when classification is unavailable.
+- Returns a request ID and escalates every ticket to human review in the current API.
+- Includes a graded Jupyter notebook, FastAPI service, Docker runtime, structured logs, and an operating procedure.
+
+## Architecture
+
+![TicketSense architecture](architecture.svg)
+
+The notebook evaluates the model and guarded agent workflow. The production-facing FastAPI route validates each ticket, classifies it when possible, logs the outcome, and returns a safe human-escalation response.
+
+## API example
+
+Request:
+
+```http
+POST /tickets
+Content-Type: application/json
+
+{"ticket_id":"T-1001","text":"Where is my order?"}
+```
+
+Response:
+
+```json
+{
+  "request_id": "a1b2c3d4",
+  "intent": "track_order",
+  "action": "ESCALATE",
+  "reply": "Thanks for writing to Kartly. A colleague is looking at your request and will reply within 24 hours.",
+  "needs_human": true
+}
+```
+
+## Notebook and Docker proof
+
+The notebook preview shows the evaluation workflow and the Docker capture shows the expected container startup and health check.
+
+![TicketSense notebook preview](notebook-preview.svg)
+
+![TicketSense Docker startup](docker-startup.svg)
+
 ## Prerequisites
 
 - Python 3.11 or newer (the Docker image uses Python 3.12)
